@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario de Productos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Gestión de Inventario</h2>
+
+    <div class="formulario">
+        <input type="text" id="codigo" placeholder="Código (ej: P001)" required>
+        <input type="text" id="nombre" placeholder="Nombre del producto" required>
+        <input type="number" id="precio" placeholder="Precio (Q)" step="0.01" min="0.01" required>
+        <input type="number" id="cantidad" placeholder="Cantidad" min="1" required>
+        <button onclick="agregarProducto()">Guardar</button>
+    </div>
+
+
+    <div class="buscador">
+        <input type="text" id="buscar" placeholder="Buscar por nombre..." oninput="buscarProductos()">
+        <button onclick="mostrarBajoInventario()">Ver Bajo Stock</button>
+        <button onclick="actualizarInterfaz()">Ver Todos</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Precio Unitario</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-body">
+       
+        </tbody>
+    </table>
+
+
+    <div class="resumen">
+        <p>Valor total del inventario: <span id="total-inventario">Q 0.00</span></p>
+        <p>Producto con mayor valor: <span id="producto-mayor">N/A</span></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
